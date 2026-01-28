@@ -1,0 +1,30 @@
+/* Remove qualquer margem/padding padrão e define fundo global */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(135deg, #1e1e2f, #292945);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Garante que o layout ocupe 100% da altura */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Links globais sem sublinhado */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Impede barras brancas durante animações */
+* {
+  box-sizing: border-box;
+}

@@ -1,0 +1,73 @@
+{
+  "folders": [
+    {
+      "path": "bardos-bruxas-backend"
+    },
+    {
+      "path": "bardos-bruxas-frontend"
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "eslint.validate": [
+      "typescript",
+      "typescriptreact",
+      "javascript"
+    ],
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true
+    },
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+    "typescript.tsdk": "node_modules/typescript/lib"
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "prisma.prisma",
+      "formulahendry.auto-close-tag",
+      "formulahendry.auto-rename-tag",
+      "eamodio.gitlens",
+      "ms-azuretools.vscode-docker",
+      "github.vscode-pull-request-github"
+    ]
+  },
+  "launch": {
+    "configurations": [
+      {
+        "name": "Backend (Node)",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/bardos-bruxas-backend/src/index.ts",
+        "preLaunchTask": "npm: dev - bardos-bruxas-backend",
+        "outFiles": [
+          "${workspaceFolder}/bardos-bruxas-backend/dist/**/*.js"
+        ]
+      },
+      {
+        "name": "Frontend (React Vite)",
+        "type": "pwa-chrome",
+        "request": "launch",
+        "url": "http://localhost:5173"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "npm: dev - bardos-bruxas-backend",
+        "type": "npm",
+        "script": "dev",
+        "path": "bardos-bruxas-backend"
+      },
+      {
+        "label": "npm: dev - bardos-bruxas-frontend",
+        "type": "npm",
+        "script": "dev",
+        "path": "bardos-bruxas-frontend"
+      }
+    ]
+  }
+}

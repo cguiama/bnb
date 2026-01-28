@@ -1,0 +1,11 @@
+{
+  "name": "bardos-bruxas",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:all": "concurrently \"npm run dev --prefix bardos-bruxas-backend\" \"npm run dev --prefix bardos-bruxas-frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

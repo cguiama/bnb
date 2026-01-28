@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: pdv
+      POSTGRES_PASSWORD: pdvpass
+      POSTGRES_DB: pdvdb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+  backend:
+    build: ./bardos-bruxas-backend
+    environment:
+      DATABASE_URL: postgresql://pdv:pdvpass@db:5432/pdvdb
+      JWT_SECRET: dev
+    depends_on:
+      - db
+    ports:
+      - '3333:3333'
+  frontend:
+    build: ./bardos-bruxas-frontend
+    ports:
+      - '5173:80'
+
+volumes:
+  db-data:
